@@ -1,0 +1,10 @@
+LE DERNIER SIGNAL
+
+Extrayez l’archive en entier. Ouvrez ensuite index.html dans un navigateur.
+Pour modifier une page, ouvrez le même fichier dans un éditeur de texte.
+Après chaque modification, enregistrez puis actualisez le navigateur.
+
+Le dossier contient une mission jouable. Appuyez-vous sur la fiche élève
+pour écrire votre énigme, relier vos pages et tester les deux parcours.
+
+Le site s’ouvre localement. Un navigateur et un éditeur de texte suffisent.
