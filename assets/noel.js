@@ -10,7 +10,10 @@
 
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
-  stylesheet.href = new URL("noel.css?v=2", document.currentScript.src).href;
+  const scriptUrl = new URL(document.currentScript.src);
+  const styleUrl = new URL("noel.css", scriptUrl);
+  styleUrl.search = scriptUrl.search;
+  stylesheet.href = styleUrl.href;
   stylesheet.addEventListener("load", mountSnow, { once: true });
   document.head.append(stylesheet);
 
@@ -20,6 +23,13 @@
     snow.id = "noel-neige";
     snow.className = "noel-neige";
     snow.setAttribute("aria-hidden", "true");
+
+    const sleigh = document.createElement("img");
+    sleigh.className = "noel-traineau";
+    sleigh.src = new URL("pere-noel-traineau.webp", styleUrl).href;
+    sleigh.alt = "";
+    sleigh.decoding = "async";
+    snow.append(sleigh);
 
     for (let index = 0; index < 26; index += 1) {
       const flake = document.createElement("span");
@@ -34,14 +44,36 @@
       snow.append(flake);
     }
 
+    const snowbank = document.createElement("div");
+    snowbank.className = "noel-couche";
+    snow.append(snowbank);
+
+    const visitKey = "marie-rivier.noel.debut-visite";
+    const pageOpenedAt = Date.now();
+    let visitStartedAt = pageOpenedAt;
+    try {
+      const savedStart = Number(sessionStorage.getItem(visitKey));
+      if (savedStart > 0 && savedStart <= pageOpenedAt) {
+        visitStartedAt = savedStart;
+      } else {
+        sessionStorage.setItem(visitKey, String(pageOpenedAt));
+      }
+    } catch {
+      // La couche de neige grandit pendant la visite de la page ouverte.
+    }
+
     const toggle = document.createElement("button");
     toggle.type = "button";
     toggle.className = "noel-commande";
     toggle.setAttribute("aria-controls", snow.id);
 
     function setHidden(hidden) {
+      if (!hidden) {
+        const elapsed = Math.max(0, Date.now() - visitStartedAt);
+        snow.style.setProperty("--noel-decalage-visite", -elapsed + "ms");
+      }
       snow.hidden = hidden;
-      toggle.textContent = hidden ? "Afficher les flocons" : "Masquer les flocons";
+      toggle.textContent = hidden ? "Afficher les animations de Noël" : "Masquer les animations de Noël";
     }
 
     let initiallyHidden = false;

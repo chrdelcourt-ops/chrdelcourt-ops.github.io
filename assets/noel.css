@@ -15,15 +15,42 @@
   position: absolute;
   top: -26px;
   left: var(--noel-x);
-  color: #4587a4;
+  color: #2d6983;
   font: normal var(--noel-taille)/1 system-ui, sans-serif;
   text-shadow: 0 0 2px #fff;
   opacity: 0;
   animation: noel-chute var(--noel-duree) linear var(--noel-delai) infinite;
 }
 
-.noel-flocon:nth-child(4n) {
-  color: #a4782b;
+.noel-flocon:nth-of-type(4n) {
+  color: #815a20;
+}
+
+/* « Santa in Sleigh (#2) », oksmith, Openclipart (CC0), 21 décembre 2018.
+   https://openclipart.org/detail/312118/santa-claus */
+.noel-traineau {
+  position: absolute;
+  top: clamp(5.5rem, 20vh, 12rem);
+  left: 100%;
+  width: clamp(10rem, 25vw, 21rem);
+  height: auto;
+  aspect-ratio: 800 / 436;
+  opacity: 0;
+  animation:
+    noel-traversee 50s linear var(--noel-decalage-visite, 0ms) infinite,
+    noel-apparition 50s linear var(--noel-decalage-visite, 0ms) infinite;
+}
+
+.noel-couche {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(1.75rem, 5vh, 3.25rem);
+  background:
+    radial-gradient(ellipse 67% 108% at 50% 124%, #e8f4fb 97%, transparent 100%) 0 100% / 252px 100% repeat-x,
+    radial-gradient(ellipse 65% 103% at 50% 117%, #cbdfea 97%, transparent 100%) 124px 100% / 244px 100% repeat-x;
+  opacity: 0.42;
+  transform-origin: center bottom;
+  animation: noel-accumulation 72s linear var(--noel-decalage-visite, 0ms) both;
 }
 
 .noel-commande {
@@ -56,11 +83,38 @@
     opacity: 0;
   }
   12%, 82% {
-    opacity: 0.45;
+    opacity: 0.49;
   }
   to {
     transform: translate(calc(-50% + var(--noel-derive)), var(--noel-trajet)) rotate(105deg);
     opacity: 0;
+  }
+}
+
+@keyframes noel-traversee {
+  0%, 12% {
+    transform: translate3d(1rem, 1rem, 0);
+  }
+  34%, 100% {
+    transform: translate3d(calc(-100vw - 100% - 1rem), -1.6rem, 0);
+  }
+}
+
+@keyframes noel-apparition {
+  0%, 12%, 34%, 100% {
+    opacity: 0;
+  }
+  15%, 31% {
+    opacity: 0.32;
+  }
+}
+
+@keyframes noel-accumulation {
+  from {
+    transform: scaleY(0.19);
+  }
+  to {
+    transform: scaleY(1);
   }
 }
 
@@ -71,7 +125,7 @@
 }
 
 @media (max-width: 39rem) {
-  .noel-flocon:nth-child(n + 17) {
+  .noel-flocon:nth-of-type(n + 17) {
     display: none;
   }
 }
