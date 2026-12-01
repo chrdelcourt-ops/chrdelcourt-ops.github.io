@@ -1,28 +1,53 @@
-.v54-home-hero > .hero-content {
-  position: relative;
-  z-index: 1;
+.noel-neige {
+  --noel-trajet: calc(100vh + 40px);
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.noel-neige {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
+.noel-neige[hidden] {
+  display: none;
 }
 
 .noel-flocon {
   position: absolute;
-  top: -1.7rem;
-  left: var(--neige-x);
-  color: #238aa1;
-  font: normal var(--neige-taille)/1 system-ui, sans-serif;
+  top: -26px;
+  left: var(--noel-x);
+  color: #4587a4;
+  font: normal var(--noel-taille)/1 system-ui, sans-serif;
+  text-shadow: 0 0 2px #fff;
   opacity: 0;
-  animation: noel-chute var(--neige-duree) linear var(--neige-delai) both;
+  animation: noel-chute var(--noel-duree) linear var(--noel-delai) infinite;
 }
 
 .noel-flocon:nth-child(4n) {
-  color: #976412;
+  color: #a4782b;
+}
+
+.noel-commande {
+  position: fixed;
+  z-index: 21;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  left: max(0.75rem, env(safe-area-inset-left));
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #7996a3;
+  border-radius: 0.5rem;
+  background: #f7fbfd;
+  color: #173c4c;
+  font: 600 0.82rem/1.35 system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 1px 5px #16324824;
+}
+
+.noel-commande:hover {
+  background: #e8f4f8;
+}
+
+.noel-commande:focus-visible {
+  outline: 3px solid #197695;
+  outline-offset: 3px;
 }
 
 @keyframes noel-chute {
@@ -30,17 +55,29 @@
     transform: translate(-50%, 0) rotate(0);
     opacity: 0;
   }
-  16%, 70% {
-    opacity: var(--neige-opacite);
+  12%, 82% {
+    opacity: 0.45;
   }
   to {
-    transform: translate(calc(-50% + var(--neige-derive)), var(--neige-trajet)) rotate(75deg);
+    transform: translate(calc(-50% + var(--noel-derive)), var(--noel-trajet)) rotate(105deg);
     opacity: 0;
   }
 }
 
-@media (prefers-reduced-motion: reduce), print {
+@supports (height: 100dvh) {
   .noel-neige {
+    --noel-trajet: calc(100dvh + 40px);
+  }
+}
+
+@media (max-width: 39rem) {
+  .noel-flocon:nth-child(n + 17) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .noel-neige, .noel-commande {
     display: none;
   }
 }
