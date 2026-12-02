@@ -49,7 +49,7 @@
     radial-gradient(ellipse at 25% 100%, #87a8bf 0%, transparent 68%),
     linear-gradient(180deg, #9bbace, #719ab3);
   opacity: 0.44;
-  animation: noel-accumulation 8s ease-out var(--noel-decalage-visite, 0ms) both;
+  animation: noel-accumulation 180s linear var(--noel-decalage-visite, 0ms) both;
 }
 
 .noel-couche::before {
