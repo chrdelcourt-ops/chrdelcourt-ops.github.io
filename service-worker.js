@@ -1,4 +1,4 @@
-const CACHE_NAME = "marie-rivier-pwa-v58";
+const CACHE_NAME = "marie-rivier-pwa-v59";
 const CORE = [
   "/",
   "/index.html",
@@ -99,6 +99,11 @@ self.addEventListener("fetch", (event) => {
           return cached || caches.match("/offline.html");
         })
     );
+    return;
+  }
+
+  if (/\/assets\/noel\.(js|css)$/.test(url.pathname)) {
+    event.respondWith(fetch(event.request, {cache: "reload"}));
     return;
   }
 
