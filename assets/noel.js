@@ -12,7 +12,7 @@
   stylesheet.rel = "stylesheet";
   const scriptUrl = new URL(document.currentScript.src);
   const styleUrl = new URL("noel.css", scriptUrl);
-  styleUrl.search = scriptUrl.search;
+  styleUrl.search = '?v=58-slow';
   stylesheet.href = styleUrl.href;
   stylesheet.addEventListener("load", mountSnow, { once: true });
   document.head.append(stylesheet);
@@ -48,7 +48,7 @@
     snowbank.className = "noel-couche";
     snow.append(snowbank);
 
-    const visitKey = "marie-rivier.noel.debut-visite";
+    const visitKey = "marie-rivier.noel.debut-visite-v58";
     const pageOpenedAt = Date.now();
     let visitStartedAt = pageOpenedAt;
     try {
