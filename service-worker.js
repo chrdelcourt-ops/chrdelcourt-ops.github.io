@@ -1,4 +1,4 @@
-const CACHE_NAME = "marie-rivier-pwa-v56";
+const CACHE_NAME = "marie-rivier-pwa-v57";
 const CORE = [
   "/",
   "/index.html",
@@ -88,7 +88,7 @@ self.addEventListener("fetch", (event) => {
   // Navigation : réseau en priorité pour voir les cours à jour.
   if (event.request.mode === "navigate") {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, {cache: "reload"})
         .then((response) => {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
