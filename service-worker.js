@@ -1,4 +1,4 @@
-const CACHE_NAME = "marie-rivier-pwa-v57";
+const CACHE_NAME = "marie-rivier-pwa-v58";
 const CORE = [
   "/",
   "/index.html",
